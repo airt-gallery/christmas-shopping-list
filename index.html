@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="airt-id" content="christmas-shopping-list">
+<meta name="airt-version" content="1.0">
+<title>Christmas shopping list</title>
+<style>
+:root{--sea:#0b6e99;--deep:#08506f;--sand:#fff6e0;--gum:#2e7d4f;--coral:#d9472b;--sun:#ffc93c;--ink:#1f2a30;--muted:#5d6b72;--line:#ecd9ad;--card:#fff;--ice:#e9f4f9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sand);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 40px}
+header.top{background:var(--gum);color:#fff;padding:16px 14px 14px;border-bottom:6px solid var(--sun);text-align:center}
+header.top h1{margin:0;font-size:24px;line-height:1.2}
+header.top p{margin:6px 0 0;font-size:15px;opacity:.95}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+h2{font-size:19px;margin:0 0 8px;color:var(--deep)}
+.small{font-size:14px;color:var(--muted);margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:stretch}
+.f{display:block;font-size:14px;font-weight:600;color:var(--deep);margin-top:10px}
+.f input,.f select{margin-top:4px}
+input[type=text],select{width:100%;min-height:48px;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--sun);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+button.b{min-height:48px;min-width:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--gum);background:#fff;color:var(--gum);font:inherit;font-weight:700;cursor:pointer}
+button.b.main{background:var(--gum);color:#fff}
+button.b.big{flex:1 1 200px;font-size:19px;min-height:56px}
+button.b.warn{border-color:var(--coral);color:var(--coral)}
+button.b.warn.armed{background:var(--coral);color:#fff}
+button.b:disabled{opacity:.35;cursor:default}
+.msg{min-height:22px;margin:10px 0 0;font-weight:600;color:var(--gum)}
+.msg.err{color:var(--coral);background:#fdece8;border-left:6px solid var(--coral);padding:8px 10px;border-radius:8px}
+.prog{font-size:20px;font-weight:800;color:var(--deep);margin:0}
+.bar{height:22px;border-radius:11px;background:#e7f1ea;border:2px solid var(--line);overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--gum);transition:width .3s}
+.done{background:#e7f1ea;border-left:6px solid var(--gum);border-radius:8px;padding:8px 10px;margin-top:10px;font-weight:700;color:var(--gum)}
+.sec{border-top:2px solid var(--line);padding-top:10px;margin-top:12px}
+.sec:first-child{border-top:0;margin-top:4px;padding-top:0}
+.sec h3{margin:0;font-size:18px;color:var(--deep);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec h3 .ct{font-size:14px;font-weight:700;color:var(--muted)}
+.sec.all h3 .ct{color:var(--gum)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--ice);color:var(--sea);border-radius:6px;padding:2px 6px}
+ul.list{list-style:none;margin:4px 0 0;padding:0}
+ul.list li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list li .info{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+ul.list li .info input{width:30px;height:30px;margin:0;flex:0 0 30px;accent-color:var(--gum)}
+ul.list li .nm{font-weight:700;overflow-wrap:anywhere;font-size:17px}
+ul.list li .qt{display:block;font-size:14px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+ul.list li.got .nm{text-decoration:line-through;color:var(--muted);font-weight:600}
+ul.list li button{min-height:44px;padding:6px 12px;font-size:15px;flex:0 0 auto}
+ol.order{list-style:none;margin:6px 0 0;padding:0}
+ol.order li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+ol.order li:first-child{border-top:0}
+ol.order li .n{flex:1 1 auto;min-width:0;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ol.order li .n b{color:var(--muted);min-width:22px}
+ol.order li button{min-height:44px;min-width:48px;padding:4px 10px;font-size:15px}
+.tip{background:var(--ice);border-left:6px solid var(--sea)}
+.tip p{margin:6px 0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:360px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Christmas shopping list</h1>
+  <p>Add what you need, sorted in the order you walk the shop. Tick it off as it goes in the trolley.</p>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2 id="formTitle">1. Add an item</h2>
+    <label class="f">Item<input type="text" id="item" maxlength="40" autocomplete="off" placeholder="e.g. Mangoes"></label>
+    <div class="two">
+      <label class="f">How many?<input type="text" id="qty" maxlength="16" autocomplete="off" placeholder="optional"></label>
+      <label class="f">Section<select id="sec"></select></label>
+    </div>
+    <div class="row"><button class="b main big" id="add" type="button">Add item</button></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="listCard">
+    <h2>2. Your list</h2>
+    <p class="prog" id="prog">Nothing on the list yet.</p>
+    <div class="bar" id="bar" role="img" aria-label="Items in the trolley"><span id="barFill"></span></div>
+    <div class="done" id="allDone" hidden>Everything's in the trolley. Merry Christmas!</div>
+    <div id="secs"></div>
+  </section>
+
+  <section class="card" id="orderCard">
+    <h2>3. Your shop's order</h2>
+    <p class="small">Move each section up or down to match the way you walk your shop. The list above follows this order.</p>
+    <ol class="order" id="order"></ol>
+    <div class="row"><button class="b" id="resetOrder" type="button">Back to the starting order</button></div>
+  </section>
+
+  <section class="card tip">
+    <h2>A hot-day shopping tip</h2>
+    <p>Chilled and frozen sections start at the end of the list. The NSW Food Authority suggests buying non-perishable food first, leaving chilled and frozen food until the end of the shop, and packing them in an insulated cooler bag for the trip home.</p>
+    <p class="small">General information only. Always follow the storage instructions on the pack.</p>
+  </section>
+
+  <section class="card">
+    <h2>Start again</h2>
+    <div class="row">
+      <button class="b warn" id="clearTicked" type="button">Clear ticked items</button>
+      <button class="b warn" id="reset" type="button">Clear everything</button>
+    </div>
+    <p class="small">Each needs two taps, so nothing is cleared by accident. Saved on this device only. No account, and nothing is sent anywhere.</p>
+  </section>
+  <p class="foot">AiRT Official · Christmas shopping list · v1.0 · github.com/airt-gallery</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var KEY = "christmas-shopping-list-data";
+var MAXI = 200, MAXNAME = 40, MAXQTY = 16;
+// Sections of the shop. Chilled and frozen go last to start with.
+var SECTIONS = [
+  {k: "fruit", n: "Fruit and veg"}, {k: "bakery", n: "Bakery"}, {k: "pantry", n: "Pantry"},
+  {k: "snacks", n: "Snacks and treats"}, {k: "drinks", n: "Drinks"}, {k: "household", n: "Household and party"},
+  {k: "other", n: "Other"}, {k: "deli", n: "Deli", cold: 1}, {k: "meat", n: "Meat and seafood", cold: 1},
+  {k: "dairy", n: "Dairy and eggs", cold: 1}, {k: "frozen", n: "Frozen", cold: 1}
+];
+var NAMES = {}; SECTIONS.forEach(function(s){ NAMES[s.k] = s; });
+var START = SECTIONS.map(function(s){ return s.k; });
+var state = fresh();
+var armed = {};
+
+function $(id){ return document.getElementById(id); }
+function fresh(){ return {v: 1, order: START.slice(), items: [], next: 1}; }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function tidy(s, n){ return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
+function same(a, b){ return a.toLocaleLowerCase("en-AU") === b.toLocaleLowerCase("en-AU"); }
+
+// ---- the heart of it: group by section, sort by your shop's order ----
+// Each item carries its section. Walk the sections in your order; inside each one,
+// items still to get come first (in the order you added them), ticked ones sink to the bottom.
+function group(items, order){
+  var out = [];
+  order.forEach(function(k){
+    var inSec = items.filter(function(it){ return it.sec === k; });
+    if (!inSec.length) return;
+    var todo = inSec.filter(function(it){ return !it.got; });
+    var got = inSec.filter(function(it){ return it.got; });
+    out.push({sec: k, name: NAMES[k].n, cold: !!NAMES[k].cold, items: todo.concat(got), got: got.length, count: inSec.length});
+  });
+  return out;
+}
+
+// ---- saving: this device only ----
+function clean(raw){
+  var s = fresh();
+  if (!raw || typeof raw !== "object") return s;
+  if (Array.isArray(raw.order)) {
+    var o = [];
+    raw.order.forEach(function(k){ if (NAMES.hasOwnProperty(k) && o.indexOf(k) < 0) o.push(k); });
+    START.forEach(function(k){ if (o.indexOf(k) < 0) o.push(k); });
+    s.order = o;
+  }
+  (Array.isArray(raw.items) ? raw.items : []).forEach(function(it){
+    if (!it || typeof it !== "object" || s.items.length >= MAXI) return;
+    var n = tidy(it.name, MAXNAME), q = tidy(it.qty, MAXQTY), k = NAMES.hasOwnProperty(it.sec) ? it.sec : "other";
+    if (!n) return;
+    if (s.items.some(function(x){ return x.sec === k && same(x.name, n); })) return;
+    s.items.push({id: s.next++, name: n, qty: q, sec: k, got: it.got === true});
+  });
+  return s;
+}
+function load(){
+  var raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { raw = null; }
+  state = clean(raw); disarmAll(); render();
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { say("Couldn't save on this device. Your changes stay until you close the page.", true); }
+}
+function say(t, err){ var m = $("msg"); m.textContent = t; m.className = err ? "msg err" : "msg"; }
+
+// ---- two-tap buttons ----
+function disarmAll(){ Object.keys(armed).forEach(function(k){ var a = armed[k]; clearTimeout(a.t); a.b.textContent = a.l; a.b.classList.remove("armed"); }); armed = {}; }
+function twoTap(key, btn, label, sure, act){
+  if (armed[key]) { clearTimeout(armed[key].t); delete armed[key]; act(); return; }
+  disarmAll();
+  btn.textContent = sure; btn.classList.add("armed");
+  armed[key] = {b: btn, l: label, t: setTimeout(function(){ delete armed[key]; btn.textContent = label; btn.classList.remove("armed"); }, 5000)};
+}
+
+// ---- actions ----
+function addItem(){
+  var n = tidy($("item").value, MAXNAME), q = tidy($("qty").value, MAXQTY), k = $("sec").value;
+  if (!NAMES.hasOwnProperty(k)) k = "other";
+  if (!n) { say("Type an item first.", true); $("item").focus(); return; }
+  if (state.items.some(function(x){ return x.sec === k && same(x.name, n); })) { say(n + " is already in " + NAMES[k].n + ".", true); return; }
+  if (state.items.length >= MAXI) { say("The list is full (" + MAXI + " items). Clear ticked items to make room.", true); return; }
+  state.items.push({id: state.next++, name: n, qty: q, sec: k, got: false});
+  save(); $("item").value = ""; $("qty").value = ""; say("Added " + n + " to " + NAMES[k].n + "."); render();
+  $("item").focus();
+}
+function tick(id, on){
+  state.items.forEach(function(it){ if (it.id === id) it.got = !!on; });
+  save(); render();
+}
+function del(id){ state.items = state.items.filter(function(it){ return it.id !== id; }); save(); say("Deleted."); render(); }
+function move(k, d){
+  var i = state.order.indexOf(k), j = i + d;
+  if (i < 0 || j < 0 || j >= state.order.length) return;
+  state.order[i] = state.order[j]; state.order[j] = k; save(); render();
+}
+
+// ---- drawing (everything you type goes on screen as plain text) ----
+function render(){
+  disarmAll();
+  var total = state.items.length, got = state.items.filter(function(it){ return it.got; }).length;
+  $("prog").textContent = total ? got + " of " + total + " in the trolley" : "Nothing on the list yet.";
+  $("barFill").style.width = total ? Math.round(got * 100 / total) + "%" : "0";
+  $("allDone").hidden = !(total && got === total);
+  var box = $("secs"); box.textContent = "";
+  group(state.items, state.order).forEach(function(g){
+    var sec = el("div", "sec" + (g.got === g.count ? " all" : "")); sec.setAttribute("data-sec", g.sec);
+    var h = el("h3", null, g.name);
+    if (g.cold) h.appendChild(el("span", "tag", "Cold"));
+    h.appendChild(el("span", "ct", g.got === g.count ? "all " + g.count + " done" : g.got + " of " + g.count));
+    sec.appendChild(h);
+    var ul = el("ul", "list");
+    g.items.forEach(function(it){
+      var li = el("li", it.got ? "got" : null); li.setAttribute("data-id", it.id);
+      var lab = el("label", "info");
+      var cb = el("input"); cb.type = "checkbox"; cb.checked = it.got; cb.setAttribute("aria-label", "In the trolley: " + it.name);
+      cb.addEventListener("change", function(){ tick(it.id, cb.checked); });
+      var txt = el("span"); txt.appendChild(el("span", "nm", it.name));
+      if (it.qty) txt.appendChild(el("span", "qt", it.qty));
+      lab.appendChild(cb); lab.appendChild(txt); li.appendChild(lab);
+      var d = el("button", "b warn", "Delete"); d.type = "button"; d.setAttribute("data-act", "del");
+      d.addEventListener("click", function(){ twoTap("d" + it.id, d, "Delete", "Tap again", function(){ del(it.id); }); });
+      li.appendChild(d); ul.appendChild(li);
+    });
+    sec.appendChild(ul); box.appendChild(sec);
+  });
+  var ol = $("order"); ol.textContent = "";
+  state.order.forEach(function(k, i){
+    var li = el("li"); li.setAttribute("data-sec", k);
+    var n = el("span", "n"); n.appendChild(el("b", null, (i + 1) + ".")); n.appendChild(el("span", null, NAMES[k].n));
+    if (NAMES[k].cold) n.appendChild(el("span", "tag", "Cold"));
+    li.appendChild(n);
+    var up = el("button", "b", "Up"); up.type = "button"; up.setAttribute("data-act", "up"); up.disabled = i === 0; up.setAttribute("aria-label", "Move " + NAMES[k].n + " up");
+    var dn = el("button", "b", "Down"); dn.type = "button"; dn.setAttribute("data-act", "down"); dn.disabled = i === state.order.length - 1; dn.setAttribute("aria-label", "Move " + NAMES[k].n + " down");
+    up.addEventListener("click", function(){ move(k, -1); });
+    dn.addEventListener("click", function(){ move(k, 1); });
+    li.appendChild(up); li.appendChild(dn); ol.appendChild(li);
+  });
+  $("clearTicked").disabled = got === 0;
+  $("clearTicked").textContent = "Clear ticked items"; $("clearTicked").classList.remove("armed");
+  $("reset").textContent = "Clear everything"; $("reset").classList.remove("armed");
+}
+
+// ---- wiring ----
+SECTIONS.forEach(function(s){ var o = el("option", null, s.n); o.value = s.k; $("sec").appendChild(o); });
+$("add").addEventListener("click", addItem);
+["item", "qty"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); addItem(); } }); });
+$("resetOrder").addEventListener("click", function(){ state.order = START.slice(); save(); say("Back to the starting order."); render(); });
+$("clearTicked").addEventListener("click", function(){
+  var b = $("clearTicked");
+  twoTap("ct", b, "Clear ticked items", "Tap again to clear ticked", function(){ var n = state.items.filter(function(it){ return it.got; }).length; state.items = state.items.filter(function(it){ return !it.got; }); save(); render(); say("Cleared " + n + " ticked item" + (n === 1 ? "" : "s") + "."); });
+});
+$("reset").addEventListener("click", function(){
+  var b = $("reset");
+  twoTap("all", b, "Clear everything", "Tap again to clear everything", function(){ state = fresh(); try { localStorage.removeItem(KEY); } catch (e) {} render(); say("Cleared. Start a fresh list."); });
+});
+window.ShopList = {load: load, group: group, clean: clean, sections: SECTIONS, start: START, key: KEY};
+load();
+})();
+</script>
+</body>
+</html>
